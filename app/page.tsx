@@ -18,10 +18,9 @@ const sections = [
   "about",
   "experience",
   "education",
-  "skills",
   "research",
   "publications",
-  "achievements",
+  "skills",
   "contact",
 ];
 
