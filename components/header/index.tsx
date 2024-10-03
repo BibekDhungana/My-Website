@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 import { useState } from "react";
 import React from "react";
-import { grabcadUrl } from "@/assets/data/data";
+import { portfolioUrl } from "@/assets/data/data";
 
 const Header = ({
   activeSection,
@@ -49,7 +49,7 @@ const Header = ({
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
             <NavLinks />
             <Link
-              href={grabcadUrl}
+              href={portfolioUrl}
               target="_blank"
               className="bg-black text-white px-4 py-2 rounded-lg "
             >
@@ -70,7 +70,7 @@ const Header = ({
               <nav className="flex flex-col space-y-4">
                 <NavLinks onClick={() => setIsMenuOpen(false)} />
                  <Link
-                href={grabcadUrl}
+                href={portfolioUrl}
                 target="_blank"
                 className="bg-black text-white px-4 py-2 rounded-lg my-2 mx-0"
               >
