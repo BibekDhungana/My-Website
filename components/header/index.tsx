@@ -73,7 +73,7 @@ const Header = ({
               <Link
                 href={grabcadUrl}
                 target="_blank"
-                className="bg-black text-white px-4 py-2 rounded-lg "
+                className="bg-black text-white px-4 py-2 rounded-lg my-2"
               >
                 Portfolio
               </Link>
