@@ -12,7 +12,7 @@ const About = () => (
         <CardContent className="pt-6">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="md:w-1/3">
-              <div className="relative w-full h-full mx-auto rounded-lg overflow-hidden ring-[0.5px] ring-primary">
+              <div className="relative w-full h-full min-h-64 mx-auto rounded-lg overflow-hidden ring-[0.5px] ring-primary">
                 <Image
                   src={heroImage}
                   alt="Bibek Dhungana"
