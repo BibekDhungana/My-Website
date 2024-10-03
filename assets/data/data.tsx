@@ -10,7 +10,8 @@ import GoogleScholarIcon from "../GoogleScholarIcon";
 
 const data = {
   grabcadUrl: "https://grabcad.com/bibek.dhungana-1",
-  cv: "https://grabcad.com/bibek.dhungana-1",
+  cv: "https://drive.google.com/file/d/1ic6vtfebDlup1ZvusIa1g4ShgFyW4_YD/view?usp=sharing",
+  portfolioUrl: "https://sites.google.com/view/bibekdhungana/portfolio/design",
 
   about: {
     description:
@@ -237,6 +238,7 @@ const {
   contact,
   contactLinks,
   grabcadUrl,
+  portfolioUrl,
   cv,
 } = data;
 
@@ -250,5 +252,6 @@ export {
   contact,
   contactLinks,
   grabcadUrl,
+  portfolioUrl,
   cv,
 };
