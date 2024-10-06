@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import heroImage from "@/assets/img/heroImage.png";
 import { cv } from "@/assets/data/data";
-
+import { portfolioUrl } from "@/assets/data/data";
 const Hero = () => (
   <section
     id="hero"
@@ -19,12 +19,13 @@ const Hero = () => (
           <p className="text-xl md:text-2xl mb-6">
             Mechanical and Aerospace Engineer
           </p>
-          {/* <Button
+          { <Button
             size="lg"
+            onClick={() => window.open(portfolioUrl, "_blank")}
             className="bg-white text-foreground/80 hover:text-foreground hover:bg-gray-300"
           >
             View Projects <ChevronRight className="my-2 md:ml-2 h-4 w-4" />
-          </Button> */}
+          </Button> }
           <Button
             onClick={() => window.open(cv, "_blank")}
             className="bg-white text-foreground/80 hover:text-foreground hover:bg-gray-300  py-2 px-3 flex"
