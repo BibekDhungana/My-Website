@@ -28,10 +28,21 @@ const data = {
   },
   experience: [
     {
+      title: "Assistant Professor",
+      company: "Thapathali Campus, Kathmandu",
+      logo: yatriLogo,
+      date: "November 2024 - Present",
+      roles: [
+        "Design and development of mechanical components/systems",
+        "Providing support to production and assembly during the production of prototypes",
+        "Defining Bill of Materials (BOM) documents, writing technical and integration documents and test reports",
+      ],
+    },
+    {
       title: "Mechanical Design Engineer",
       company: "Yatri Motorcycles, Kathmandu",
       logo: yatriLogo,
-      date: "August 2024 - Present",
+      date: "August 2024 - November 2024",
       roles: [
         "Design and development of mechanical components/systems",
         "Providing support to production and assembly during the production of prototypes",
