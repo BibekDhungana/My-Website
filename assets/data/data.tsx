@@ -30,12 +30,12 @@ const data = {
     {
       title: "Assistant Professor",
       company: "Thapathali Campus, Kathmandu",
-      logo: yatriLogo,
+      logo: tuLogo,
       date: "November 2024 - Present",
       roles: [
-        "Design and development of mechanical components/systems",
-        "Providing support to production and assembly during the production of prototypes",
-        "Defining Bill of Materials (BOM) documents, writing technical and integration documents and test reports",
+        "Lectures on Turbo Machines, Aircraft Design, Avionics and Flight Dynamics",
+        "Researches on Aeroelasticity and Efficient Aerodynamic Structures",
+        "Physics informed neural networks",
       ],
     },
     {
