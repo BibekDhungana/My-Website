@@ -35,7 +35,7 @@ const data = {
       roles: [
         "Lectures on Turbo Machines, Aircraft Design, Avionics and Flight Dynamics",
         "Researches on Aeroelasticity and Efficient Aerodynamic Structures",
-        "Physics informed neural networks",
+        "Physics informed neural networks"
       ],
     },
     {
