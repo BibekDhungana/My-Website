@@ -207,7 +207,7 @@ const data = {
     },
     {
     title:
-        "3.	Pokhrel, K., Dhungana, B., Sedhain, S., Paudel, A., & Sundas, S. Finite Element Analysis and Performance Evaluation of Composite Leaf Spring for Lightweight Three Wheeler Vehicle. ",
+        "Pokhrel, K., Dhungana, B., Sedhain, S., Paudel, A., & Sundas, S. Finite Element Analysis and Performance Evaluation of Composite Leaf Spring for Lightweight Three Wheeler Vehicle. ",
       year: "July 2025",
       journal: "OODBODHAN, vol. 8, no. 1, pp. 74-81",
       link: "https://www.nepjol.info/index.php/oodbodhan/article/view/81249",
