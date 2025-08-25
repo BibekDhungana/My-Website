@@ -211,6 +211,7 @@ const data = {
       year: "July 2025",
       journal: "OODBODHAN, vol. 8, no. 1, pp. 74-81",
       link: "https://www.nepjol.info/index.php/oodbodhan/article/view/81249",
+    },
   ],
   contact: [
     {
