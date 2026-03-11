@@ -49,7 +49,12 @@ const config: Config = {
   				'3': 'hsl(var(--chart-3))',
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
-  			}
+  			},
+  			'aero-navy': 'hsl(var(--aero-navy))',
+  			'aero-sky': 'hsl(var(--aero-sky))',
+  			'aero-cloud': 'hsl(var(--aero-cloud))',
+  			'aero-steel': 'hsl(var(--aero-steel))',
+  			'aero-accent': 'hsl(var(--aero-accent))'
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -72,11 +77,21 @@ const config: Config = {
   				to: {
   					height: '0'
   				}
+  			},
+  			'float': {
+  				'0%, 100%': { transform: 'translateY(0px)' },
+  				'50%': { transform: 'translateY(-10px)' }
+  			},
+  			'drift': {
+  				'0%': { transform: 'translateX(100vw)' },
+  				'100%': { transform: 'translateX(-200px)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'float': 'float 6s ease-in-out infinite',
+  			'drift': 'drift 30s linear infinite'
   		}
   	}
   },

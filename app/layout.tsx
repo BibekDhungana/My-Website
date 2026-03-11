@@ -14,8 +14,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Bibek Dhungana",
-  description: "Mechanical And Aerospace Engineer",
+  title: "Bibek Dhungana | Aerospace Engineer",
+  description: "Aerospace Engineer | UAV Design | Flight Dynamics | CFD | Machine Learning",
 };
 
 export default function RootLayout({

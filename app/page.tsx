@@ -12,6 +12,8 @@ import ResearchExperiences from "@/components/research";
 import Publications from "@/components/publications";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import AirplaneScroll from "@/components/airplane/AirplaneScroll";
+import SectionTransition from "@/components/airplane/SectionTransition";
 
 const sections = [
   "hero",
@@ -48,17 +50,34 @@ export default function Portfolio() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[hsl(215,60%,12%)] via-[hsl(210,50%,20%)] to-[hsl(200,60%,30%)] text-foreground relative">
+      {/* Airplane flying animation tied to scroll */}
+      <AirplaneScroll />
+
       <Header sections={sections} activeSection={activeSection} />
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Hero />
-        <About />
-        <Experience />
-        <Education />
-        <ResearchExperiences />
-        <Publications />
-        <Skills />
-        <Contact />
+        <SectionTransition>
+          <About />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <Experience />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <Education />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <ResearchExperiences />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <Publications />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <Skills />
+        </SectionTransition>
+        <SectionTransition delay={0.1}>
+          <Contact />
+        </SectionTransition>
       </main>
       <Footer />
     </div>
