@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bibek Dhungana — portfolio
 
-## Getting Started
+Personal site of Bibek Dhungana, aerospace engineer. Built with Next.js, React and Tailwind CSS.
 
-First, run the development server:
+| Page        | What is on it                                                |
+| ----------- | ------------------------------------------------------------ |
+| `/`         | Profile, featured UAV, experience, publications, wind tunnel |
+| `/research` | UAV case study, publications with BibTeX, projects, flutter lab |
+| `/cv`       | Printable résumé generated from the same data                |
+
+## Updating content
+
+Everything lives in [`assets/data/data.tsx`](assets/data/data.tsx). Edit it and every page, the résumé and the search-engine metadata update together.
+
+To add a publication, add an entry at the top of `papers`. Give it a `doi` if it has one, otherwise a `url`, and a unique `id` (used as the BibTeX key). The publication count updates itself.
+
+The case study is `flyingWing` in the same file, with its images in `assets/img/flying-wing/`. The figures are taken from the MSc thesis, so keep the text in step with it.
+
+The PDF linked from the résumé page is a separate file on Google Drive (`links.cvPdf`) and has to be updated by hand.
+
+## Running locally
+
+Requires Node.js 22.18 or newer (see `.nvmrc`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test           # physics and BibTeX tests
+npm run typecheck
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GitHub Actions runs the same four checks on every push and pull request.
 
-## Learn More
+## The simulations
 
-To learn more about Next.js, take a look at the following resources:
+- **Wind tunnel** (`lib/aero.ts`): 2D potential flow around a Joukowski airfoil with the Kutta condition. Inviscid, so no drag or stall.
+- **Flutter lab** (`lib/flutter.ts`): two-degree-of-freedom typical section with Theodorsen aerodynamics, using R. T. Jones' approximation of Wagner's function, and 1% structural damping. A linear teaching model.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site is fully static and deploys on Vercel as is. Canonical URLs, the sitemap and social previews use Vercel's production domain automatically. Set `NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) to override it or when hosting elsewhere.

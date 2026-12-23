@@ -1,85 +1,96 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-
-import Hero from "@/components/hero/Index";
-import Header from "@/components/header";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { links, papers, profile, research, education } from "@/assets/data/data";
 import About from "@/components/about";
-import Experience from "@/components/experience";
-import Education from "@/components/education";
-import Skills from "@/components/skills";
-import ResearchExperiences from "@/components/research";
-import Publications from "@/components/publications";
+import { CaseStudyTeaser } from "@/components/case-study";
 import Contact from "@/components/contact";
-import Footer from "@/components/footer";
-import AirplaneScroll from "@/components/airplane/AirplaneScroll";
-import SectionTransition from "@/components/airplane/SectionTransition";
+import Education from "@/components/education";
+import Experience from "@/components/experience";
+import Hero from "@/components/hero/Index";
+import ProjectGrid from "@/components/projects";
+import PaperCard from "@/components/publications";
+import Section from "@/components/section";
+import Skills from "@/components/skills";
+import WindTunnel from "@/components/wind-tunnel";
+import { jsonLd, siteDescription, siteUrl } from "@/lib/site";
 
-const sections = [
-  "hero",
-  "about",
-  "experience",
-  "education",
-  "research",
-  "publications",
-  "skills",
-  "contact",
-];
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState("hero");
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  description: siteDescription,
+  jobTitle: "Assistant Professor",
+  worksFor: {
+    "@type": "CollegeOrUniversity",
+    name: "Thapathali Campus, Tribhuvan University",
+  },
+  alumniOf: education[0].institution,
+  email: `mailto:${profile.email}`,
+  knowsAbout: research.interests,
+  sameAs: [links.scholar, links.linkedin, links.github],
+};
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    sections.forEach((section) => {
-      const element = document.getElementById(section);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+export default function Home() {
+  const recent = papers.slice(0, 4);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-[hsl(215,60%,12%)] via-[hsl(210,50%,20%)] to-[hsl(200,60%,30%)] text-foreground relative">
-      {/* Airplane flying animation tied to scroll */}
-      <AirplaneScroll />
-
-      <Header sections={sections} activeSection={activeSection} />
-      <main className="flex-1 relative z-10">
-        <Hero />
-        <SectionTransition>
-          <About />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <Experience />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <Education />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <ResearchExperiences />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <Publications />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <Skills />
-        </SectionTransition>
-        <SectionTransition delay={0.1}>
-          <Contact />
-        </SectionTransition>
-      </main>
-      <Footer />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(person) }}
+      />
+      <Hero />
+      <CaseStudyTeaser />
+      <About />
+      <Experience />
+      <Section
+        id="research"
+        eyebrow="Projects"
+        title="Research and builds"
+        intro={research.summary}
+        action={
+          <Link href="/research" className="btn">
+            Research page
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        }
+      >
+        <ProjectGrid />
+      </Section>
+      <Section
+        id="publications"
+        eyebrow="Publications"
+        title="Recent work"
+        action={
+          <Link href="/research#publications" className="btn">
+            All {papers.length} publications
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        }
+      >
+        <ul className="grid gap-5 lg:grid-cols-2">
+          {recent.map((paper) => (
+            <li key={paper.id} className="grid">
+              <PaperCard paper={paper} compact />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Education />
+      <Skills />
+      <Section
+        id="wind-tunnel"
+        eyebrow="Interactive"
+        title="A wind tunnel in your browser"
+        intro="Change the angle of attack, thickness and camber to see how the flow, surface pressure and lift respond. It solves potential flow around a Joukowski airfoil live."
+      >
+        <WindTunnel />
+      </Section>
+      <Contact />
+    </>
   );
 }
