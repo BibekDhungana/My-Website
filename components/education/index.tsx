@@ -26,7 +26,7 @@ const Education = () => (
               )}
             </p>
           )}
-          <p className="mt-3 text-sm text-muted">{item.grade}</p>
+          {/* <p className="mt-3 text-sm text-muted">{item.grade}</p> */}
         </li>
       ))}
     </ul>
